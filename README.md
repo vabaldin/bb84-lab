@@ -30,3 +30,9 @@
 - [Согласование темы](docs/proposal.md)
 - [Пояснительная записка](docs/report.md)
 - [Сценарий защиты и демонстрации](docs/defense.md)
+
+Исходники LaTeX: [пояснительная записка](docs/report.tex) и [презентация Beamer](docs/presentation.tex). Сборка из корня репозитория:
+
+```sh
+latexmk -xelatex docs/report.tex docs/presentation.tex
+```

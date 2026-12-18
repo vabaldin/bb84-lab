@@ -1,0 +1,96 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage{fontspec}
+\setsansfont{LibertinusSans-Regular.otf}[BoldFont=LibertinusSans-Bold.otf]
+\usepackage[russian]{babel}
+\usepackage{booktabs}
+\definecolor{teal}{HTML}{116151}
+\definecolor{mint}{HTML}{E8F4F0}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=white,bg=teal}
+\setbeamercolor{block title}{fg=white,bg=teal}
+\setbeamercolor{block body}{fg=black,bg=mint}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\title{Моделирование протокола BB84}
+\subtitle{Как шум и перехват влияют на долю битовых ошибок}
+\author{[ФИО участников]}
+\institute{Практическая работа по защите информации}
+\date{}
+
+\begin{document}
+% 0:00–0:30. Представить участников и цель работы.
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% 0:30–2:30. Объяснить кодирование, измерение и просеивание.
+\begin{frame}{Как работает BB84}
+  \begin{enumerate}
+    \item Алиса выбирает случайный бит и кодирует его в базисе $Z$ или $X$.
+    \item Боб независимо выбирает базис измерения. При совпадении базисов в идеальном канале он получает бит Алисы. При несовпадении результат случаен.
+    \item Участники сравнивают базисы по аутентифицированному классическому каналу. После просеивания остаётся примерно половина позиций.
+    \item Часть оставшихся битов раскрывается для оценки доли ошибок. Раскрытые биты исключаются.
+  \end{enumerate}
+\end{frame}
+
+% 2:30–4:00. Вывести ожидаемую долю ошибок и объяснить независимую инверсию.
+\begin{frame}{Почему полный перехват даёт 25\% ошибок}
+  Для позиций, которые остаются после просеивания:
+  \begin{itemize}
+    \item Ева измеряет сигнал и отправляет Бобу состояние, соответствующее её результату.
+    \item В половине случаев Ева выбирает другой базис. В этих случаях Боб ошибается с вероятностью $1/2$.
+  \end{itemize}
+  \begin{block}{Ожидаемый QBER}
+    При доле перехвата $p$ и вероятности независимой инверсии $q$
+    \[
+      Q = \frac{p}{4}(1-q) + \left(1-\frac{p}{4}\right)q.
+    \]
+  \end{block}
+\end{frame}
+
+% 4:00–6:45. Переключиться в браузер и выполнить четыре опыта.
+\begin{frame}{Демонстрация симулятора}
+  \begin{enumerate}
+    \item Выставить 100\,000 сигналов и контрольную выборку 25\%.
+    \item В идеальном канале показать одну сохранённую и одну исключённую строку в таблице сигналов.
+    \item Включить полный перехват. Сравнить измеренный QBER с расчётными 25\%.
+    \item Запустить сценарии «Только шум» и «Перехват и шум». Сравнить оценки QBER.
+  \end{enumerate}
+  \medskip
+  \href{https://github.com/vabaldin/bb84-lab}{Репозиторий проекта}
+\end{frame}
+
+% 6:45–8:00. Сопоставить результаты с расчётом.
+\begin{frame}{Измерения при 100\,000 сигналах}
+  \begin{center}
+    \begin{tabular}{@{}lrr@{}}
+      \toprule
+      Сценарий & QBER в опыте & QBER по модели\\
+      \midrule
+      Идеальный канал & 0,00\% & 0,00\%\\
+      Только шум (5\%) & 5,13\% & 5,00\%\\
+      Полный перехват без шума & 25,32\% & 25,00\%\\
+      Перехват 50\% и шум 5\% & 16,08\% & 16,25\%\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \medskip
+  Максимальное расхождение составило 0,32 процентного пункта. При повторном запуске измерения меняются из-за случайного выбора базисов и контрольной выборки.
+\end{frame}
+
+% 8:00–9:00. Сформулировать ограничения и перейти к вопросам.
+\begin{frame}{Что показывает эксперимент}
+  \begin{itemize}
+    \item Просеивание оставляет позиции, где совпали базисы Алисы и Боба.
+    \item Перехват 20\% сигналов без шума и шум 5\% без перехвата дают один и тот же ожидаемый QBER, равный 5\%.
+    \item Симулятор оценивает QBER. Для получения секретного ключа в полном BB84 также нужны согласование битов и усиление конфиденциальности.
+  \end{itemize}
+  \medskip
+  \href{https://github.com/vabaldin/bb84-lab/blob/main/docs/experiments.md}{Протокол опытов}
+
+  \vfill
+  {\scriptsize Generated with \href{https://chatgpt.com/codex}{Codex}.}
+\end{frame}
+\end{document}
