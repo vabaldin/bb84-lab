@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практикум BB84</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="bb84.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="subject">Защита информации</p>
+    <h1>Практикум BB84</h1>
+    <p>Меняйте долю перехвата и уровень шума. Сравнивайте измеренную долю ошибок в битах (QBER) с расчётным значением.</p>
+  </header>
+  <section class="panel" aria-labelledby="setup">
+    <h2 id="setup">Параметры опыта</h2>
+    <div class="presets" aria-label="Готовые сценарии">
+      <button type="button" data-interception="0" data-noise="0">Идеальный канал</button>
+      <button type="button" data-interception="0" data-noise="5">Только шум</button>
+      <button type="button" data-interception="100" data-noise="0">Полный перехват</button>
+      <button type="button" data-interception="50" data-noise="5">Перехват и шум</button>
+    </div>
+    <form id="experiment">
+      <div class="fields">
+        <label>Число сигналов<input name="count" type="number" min="10" max="200000" value="10000" required></label>
+        <label>Перехват, %<input name="interception" type="number" min="0" max="100" value="0" required></label>
+        <label>Шум, %<input name="noise" type="number" min="0" max="50" value="0" required></label>
+        <label>Контрольная выборка, %<input name="sample" type="number" min="1" max="100" value="25" required></label>
+      </div>
+      <button class="primary" type="submit">Запустить опыт</button>
+    </form>
+  </section>
+  <section class="panel" aria-labelledby="results-title">
+    <h2 id="results-title">Результаты опыта</h2>
+    <div id="results" role="status"></div>
+    <p>В контрольную выборку случайно отбираются биты, для которых совпали базисы Алисы и Боба. После сравнения эти биты исключаются. По одной величине QBER невозможно определить причину ошибок.</p>
+  </section>
+  <section class="panel" aria-labelledby="trace-title">
+    <h2 id="trace-title">Первые 16 сигналов</h2>
+    <p>Z и X обозначают два базиса. Базис Евы показан для перехваченных сигналов.</p>
+    <div class="scroll" tabindex="0">
+      <table>
+        <thead><tr><th>№</th><th>Алиса</th><th>Ева</th><th>Боб</th><th>Просеивание</th></tr></thead>
+        <tbody id="trace"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>
